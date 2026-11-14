@@ -2,6 +2,12 @@
 
 ## Expiring-review study: ICBDAIA 2027 research extension
 
+The [new figure booklet](artifacts/review_figure_followup/figures/figure_booklet.pdf)
+uses larger labels and one finding per page. Two
+[targeted follow-ups](research/review_figure_followup/README.md) refine the
+duration-estimation boundary and show how timing-quality dependence can reverse
+review value while marginal averages stay fixed. Prior figures remain preserved.
+
 The new [breaking-point experiments](research/review_breaking_points/README.md)
 extend **Planning Shared Review for Language Model Workflows with Expiring
 Intervention Opportunities**, identified in `paper/main.tex`. The

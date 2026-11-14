@@ -1,0 +1,46 @@
+{
+  "base_revision": "db75acc09a198d338bbd5935e4877bbe9703e4f4",
+  "bootstrap": {
+    "resamples": 4000,
+    "seed": 1716114
+  },
+  "fixed_truth": "same existing 6-job B generator, c=.7,h=.3,true risks .05/.1/.2/.4/.65/.9, service1or2, deadlines1.5/3/4.5; all released at0",
+  "frozen_utc": "2026-11-14T19:18:01.086422+00:00",
+  "inference": "pointwise percentile and simultaneous studentized bootstrap bands over the declared ratio grid; signs bracket sampled transitions, no continuous root claim",
+  "pilot_summary_sha256": "055e6dc9e838f0e638b1af1599eca7ce64ef3310f7d662ddb03e7641edaec45d",
+  "policies": [
+    "no_review",
+    "edf",
+    "greedy",
+    "search"
+  ],
+  "primary": "scenario-paired search minus previously development-selected greedy realized terminal loss across duration ratio",
+  "ratios": [
+    0.5,
+    0.6,
+    0.7,
+    0.749,
+    0.75,
+    0.751,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.1,
+    1.25
+  ],
+  "replication_unit": "1536 independent scenario seeds paired across all ratios and policies",
+  "replications": 1536,
+  "secondary": "expected loss, missed reviews, late service and initial estimated-plan infeasibility; other policy contrasts",
+  "seed_start": 1715000,
+  "source_sha256": {
+    "research/review_breaking_points/core.py": "bd9159178f12c4afc1f3d4a1c11e9ba1575c8be20851ad6b96f5a4382787a970",
+    "research/review_breaking_points/experiments_ab.py": "11f6f56cba95e9d45f7efc7b7696bba528aaf518619fab25fb58a974a573134d",
+    "research/review_figure_followup/DURATION_PROTOCOL.md": "5740b1c1c9ee0b3a4ab14086145e416b36e70abd7c49af31ffff5d40b6eb0235",
+    "research/review_figure_followup/duration_refinement.py": "be6963c1a8f61ac3dd70c07976a498a8583fde4f0d81c4df36839894f96d914e",
+    "research/review_figure_followup/test_duration_refinement.py": "92af8d59251b7d0cfa9dc95fc61213ad9bdf1ed25f4184d5267c91b1585e6dbf"
+  },
+  "status": "new secondary follow-up motivated by previous independent study, frozen before its own confirmation",
+  "time_semantics": "abstract ticks; actual deterministic duration fixed; only public estimates change; no planning overhead, equality timely"
+}
