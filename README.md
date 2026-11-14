@@ -1,5 +1,16 @@
 # OverseeingManyLLMs
 
+## Expiring-review study: ICBDAIA 2027 research extension
+
+The new [breaking-point experiments](research/review_breaking_points/README.md)
+extend **Planning Shared Review for Language Model Workflows with Expiring
+Intervention Opportunities**, identified in `paper/main.tex`. The
+[results report](reports/REVIEW_BREAKING_POINTS.md) covers fallible review,
+imperfect benefit estimates, bounded planning through 96 jobs, and a retrospective
+Phi reviewer comparison with fixed Qwen proposals. Raw paired results, frozen
+protocols, proofs, tests, and vector figures are saved separately. Both manuscripts
+and all historical experiments remain unchanged; manuscript revision is deferred.
+
 ## Current paper direction: a user-controlled review queue
 
 The [new review desk](research/oversight_workflow/README.md) lets one user inspect

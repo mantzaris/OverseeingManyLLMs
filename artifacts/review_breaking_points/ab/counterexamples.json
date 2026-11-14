@@ -1,0 +1,700 @@
+[
+  {
+    "label": "constructed counterexample",
+    "name": "greedy_consumes_expiring_slot",
+    "proof": "Greedy reviews b first: value 2; a then expires. Order (a,b) completes at (1,2) and has value 3.",
+    "public": [
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 1,
+        "duration": 1,
+        "h": 0,
+        "p": 1,
+        "request_id": "a",
+        "weight": 1
+      },
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 2,
+        "duration": 1,
+        "h": 0,
+        "p": 1,
+        "request_id": "b",
+        "weight": 2
+      }
+    ],
+    "runs": {
+      "edf": {
+        "completed_reviews": 2,
+        "corrections": 2,
+        "deadline_misses": 0,
+        "estimated_gain": 3.0,
+        "events": [
+          {
+            "deadline": 1,
+            "estimated_gain": 1.0,
+            "event": "start",
+            "finish": 1,
+            "request_id": "a",
+            "time": 0,
+            "true_gain": 1.0
+          },
+          {
+            "event": "finish",
+            "request_id": "a",
+            "time": 1,
+            "timely": true
+          },
+          {
+            "deadline": 2,
+            "estimated_gain": 2.0,
+            "event": "start",
+            "finish": 2,
+            "request_id": "b",
+            "time": 1,
+            "true_gain": 2.0
+          },
+          {
+            "event": "finish",
+            "request_id": "b",
+            "time": 2,
+            "timely": true
+          }
+        ],
+        "expected_loss": 0.0,
+        "expired_opportunities": 0,
+        "harmful_changes": 0,
+        "initial_loss": 3.0,
+        "loss": 0.0,
+        "plans_examined": 4,
+        "realized_gain": 3.0,
+        "review_time": 2.0,
+        "timely_reviews": 2,
+        "true_expected_gain": 3.0,
+        "utilization": 1.0
+      },
+      "greedy": {
+        "completed_reviews": 1,
+        "corrections": 1,
+        "deadline_misses": 0,
+        "estimated_gain": 2.0,
+        "events": [
+          {
+            "deadline": 2,
+            "estimated_gain": 2.0,
+            "event": "start",
+            "finish": 1,
+            "request_id": "b",
+            "time": 0,
+            "true_gain": 2.0
+          },
+          {
+            "event": "finish",
+            "request_id": "b",
+            "time": 1,
+            "timely": true
+          }
+        ],
+        "expected_loss": 1.0,
+        "expired_opportunities": 1,
+        "harmful_changes": 0,
+        "initial_loss": 3.0,
+        "loss": 1.0,
+        "plans_examined": 3,
+        "realized_gain": 2.0,
+        "review_time": 1.0,
+        "timely_reviews": 1,
+        "true_expected_gain": 2.0,
+        "utilization": 0.5
+      },
+      "search": {
+        "completed_reviews": 2,
+        "corrections": 2,
+        "deadline_misses": 0,
+        "estimated_gain": 3.0,
+        "events": [
+          {
+            "deadline": 1,
+            "estimated_gain": 1.0,
+            "event": "start",
+            "finish": 1,
+            "request_id": "a",
+            "time": 0,
+            "true_gain": 1.0
+          },
+          {
+            "event": "finish",
+            "request_id": "a",
+            "time": 1,
+            "timely": true
+          },
+          {
+            "deadline": 2,
+            "estimated_gain": 2.0,
+            "event": "start",
+            "finish": 2,
+            "request_id": "b",
+            "time": 1,
+            "true_gain": 2.0
+          },
+          {
+            "event": "finish",
+            "request_id": "b",
+            "time": 2,
+            "timely": true
+          }
+        ],
+        "expected_loss": 0.0,
+        "expired_opportunities": 0,
+        "harmful_changes": 0,
+        "initial_loss": 3.0,
+        "loss": 0.0,
+        "plans_examined": 7,
+        "realized_gain": 3.0,
+        "review_time": 2.0,
+        "timely_reviews": 2,
+        "true_expected_gain": 3.0,
+        "utilization": 1.0
+      }
+    },
+    "truth": [
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 1,
+        "duration": 1,
+        "h": 0,
+        "p": 1,
+        "request_id": "a",
+        "weight": 1
+      },
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 2,
+        "duration": 1,
+        "h": 0,
+        "p": 1,
+        "request_id": "b",
+        "weight": 2
+      }
+    ]
+  },
+  {
+    "label": "constructed counterexample",
+    "name": "edf_ignores_consequence",
+    "proof": "EDF reviews a first: value 1; b would finish at 2>1.5. Selecting b at time zero obtains value 3.",
+    "public": [
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 1,
+        "duration": 1,
+        "h": 0,
+        "p": 1,
+        "request_id": "a",
+        "weight": 1
+      },
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 1.5,
+        "duration": 1,
+        "h": 0,
+        "p": 1,
+        "request_id": "b",
+        "weight": 3
+      }
+    ],
+    "runs": {
+      "edf": {
+        "completed_reviews": 1,
+        "corrections": 1,
+        "deadline_misses": 0,
+        "estimated_gain": 1.0,
+        "events": [
+          {
+            "deadline": 1,
+            "estimated_gain": 1.0,
+            "event": "start",
+            "finish": 1,
+            "request_id": "a",
+            "time": 0,
+            "true_gain": 1.0
+          },
+          {
+            "event": "finish",
+            "request_id": "a",
+            "time": 1,
+            "timely": true
+          }
+        ],
+        "expected_loss": 3.0,
+        "expired_opportunities": 1,
+        "harmful_changes": 0,
+        "initial_loss": 4.0,
+        "loss": 3.0,
+        "plans_examined": 3,
+        "realized_gain": 1.0,
+        "review_time": 1.0,
+        "timely_reviews": 1,
+        "true_expected_gain": 1.0,
+        "utilization": 0.6666666666666666
+      },
+      "greedy": {
+        "completed_reviews": 1,
+        "corrections": 1,
+        "deadline_misses": 0,
+        "estimated_gain": 3.0,
+        "events": [
+          {
+            "deadline": 1.5,
+            "estimated_gain": 3.0,
+            "event": "start",
+            "finish": 1,
+            "request_id": "b",
+            "time": 0,
+            "true_gain": 3.0
+          },
+          {
+            "event": "finish",
+            "request_id": "b",
+            "time": 1,
+            "timely": true
+          }
+        ],
+        "expected_loss": 1.0,
+        "expired_opportunities": 1,
+        "harmful_changes": 0,
+        "initial_loss": 4.0,
+        "loss": 1.0,
+        "plans_examined": 3,
+        "realized_gain": 3.0,
+        "review_time": 1.0,
+        "timely_reviews": 1,
+        "true_expected_gain": 3.0,
+        "utilization": 0.6666666666666666
+      },
+      "search": {
+        "completed_reviews": 1,
+        "corrections": 1,
+        "deadline_misses": 0,
+        "estimated_gain": 3.0,
+        "events": [
+          {
+            "deadline": 1.5,
+            "estimated_gain": 3.0,
+            "event": "start",
+            "finish": 1,
+            "request_id": "b",
+            "time": 0,
+            "true_gain": 3.0
+          },
+          {
+            "event": "finish",
+            "request_id": "b",
+            "time": 1,
+            "timely": true
+          }
+        ],
+        "expected_loss": 1.0,
+        "expired_opportunities": 1,
+        "harmful_changes": 0,
+        "initial_loss": 4.0,
+        "loss": 1.0,
+        "plans_examined": 4,
+        "realized_gain": 3.0,
+        "review_time": 1.0,
+        "timely_reviews": 1,
+        "true_expected_gain": 3.0,
+        "utilization": 0.6666666666666666
+      }
+    },
+    "truth": [
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 1,
+        "duration": 1,
+        "h": 0,
+        "p": 1,
+        "request_id": "a",
+        "weight": 1
+      },
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 1.5,
+        "duration": 1,
+        "h": 0,
+        "p": 1,
+        "request_id": "b",
+        "weight": 3
+      }
+    ]
+  },
+  {
+    "label": "constructed counterexample",
+    "name": "search_optimizes_wrong_risks",
+    "proof": "Only one job can finish. Estimated search selects b (estimated .9,true .1); EDF tie order selects a (true .9). Expected regret .8; correctness labels are never inputs.",
+    "public": [
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 1,
+        "duration": 1,
+        "h": 0,
+        "p": 0.1,
+        "request_id": "a",
+        "weight": 1
+      },
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 1,
+        "duration": 1,
+        "h": 0,
+        "p": 0.9,
+        "request_id": "b",
+        "weight": 1
+      }
+    ],
+    "runs": {
+      "edf": {
+        "completed_reviews": 1,
+        "corrections": 1,
+        "deadline_misses": 0,
+        "estimated_gain": 0.1,
+        "events": [
+          {
+            "deadline": 1,
+            "estimated_gain": 0.1,
+            "event": "start",
+            "finish": 1,
+            "request_id": "a",
+            "time": 0,
+            "true_gain": 0.9
+          },
+          {
+            "event": "finish",
+            "request_id": "a",
+            "time": 1,
+            "timely": true
+          }
+        ],
+        "expected_loss": 0.09999999999999998,
+        "expired_opportunities": 1,
+        "harmful_changes": 0,
+        "initial_loss": 2.0,
+        "loss": 1.0,
+        "plans_examined": 3,
+        "realized_gain": 1.0,
+        "review_time": 1.0,
+        "timely_reviews": 1,
+        "true_expected_gain": 0.9,
+        "utilization": 1.0
+      },
+      "greedy": {
+        "completed_reviews": 1,
+        "corrections": 1,
+        "deadline_misses": 0,
+        "estimated_gain": 0.9,
+        "events": [
+          {
+            "deadline": 1,
+            "estimated_gain": 0.9,
+            "event": "start",
+            "finish": 1,
+            "request_id": "b",
+            "time": 0,
+            "true_gain": 0.1
+          },
+          {
+            "event": "finish",
+            "request_id": "b",
+            "time": 1,
+            "timely": true
+          }
+        ],
+        "expected_loss": 0.9,
+        "expired_opportunities": 1,
+        "harmful_changes": 0,
+        "initial_loss": 2.0,
+        "loss": 1.0,
+        "plans_examined": 3,
+        "realized_gain": 1.0,
+        "review_time": 1.0,
+        "timely_reviews": 1,
+        "true_expected_gain": 0.1,
+        "utilization": 1.0
+      },
+      "search": {
+        "completed_reviews": 1,
+        "corrections": 1,
+        "deadline_misses": 0,
+        "estimated_gain": 0.9,
+        "events": [
+          {
+            "deadline": 1,
+            "estimated_gain": 0.9,
+            "event": "start",
+            "finish": 1,
+            "request_id": "b",
+            "time": 0,
+            "true_gain": 0.1
+          },
+          {
+            "event": "finish",
+            "request_id": "b",
+            "time": 1,
+            "timely": true
+          }
+        ],
+        "expected_loss": 0.9,
+        "expired_opportunities": 1,
+        "harmful_changes": 0,
+        "initial_loss": 2.0,
+        "loss": 1.0,
+        "plans_examined": 4,
+        "realized_gain": 1.0,
+        "review_time": 1.0,
+        "timely_reviews": 1,
+        "true_expected_gain": 0.1,
+        "utilization": 1.0
+      }
+    },
+    "truth": [
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 1,
+        "duration": 1,
+        "h": 0,
+        "p": 0.9,
+        "request_id": "a",
+        "weight": 1
+      },
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 1,
+        "duration": 1,
+        "h": 0,
+        "p": 0.1,
+        "request_id": "b",
+        "weight": 1
+      }
+    ],
+    "warning": "Displayed deterministic realized outcomes are mechanics fixtures; only expected gains establish this witness."
+  },
+  {
+    "duration_distribution": {
+      "a": {
+        "probabilities": [
+          0.5,
+          0.5
+        ],
+        "support": [
+          0.5,
+          3.5
+        ]
+      },
+      "b": {
+        "probabilities": [
+          1.0
+        ],
+        "support": [
+          2.0
+        ]
+      }
+    },
+    "label": "constructed counterexample",
+    "name": "mean_duration_near_hard_cutoff",
+    "proof": "Both means equal 2. Mean planning chooses a (value 2) over b (1.5). a finishes timely with probability .5, so true expected value is 1 < 1.5. The tail consumes the only service slot; equality for b is timely.",
+    "public": [
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 2,
+        "duration": 2,
+        "h": 0,
+        "p": 1,
+        "request_id": "a",
+        "weight": 2
+      },
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 2,
+        "duration": 2,
+        "h": 0,
+        "p": 1,
+        "request_id": "b",
+        "weight": 1.5
+      }
+    ],
+    "runs": {
+      "edf": {
+        "completed_reviews": 1,
+        "corrections": 1,
+        "deadline_misses": 0,
+        "estimated_gain": 2.0,
+        "events": [
+          {
+            "deadline": 2,
+            "estimated_gain": 2.0,
+            "event": "start",
+            "finish": 2,
+            "request_id": "a",
+            "time": 0,
+            "true_gain": 2.0
+          },
+          {
+            "event": "finish",
+            "request_id": "a",
+            "time": 2,
+            "timely": true
+          }
+        ],
+        "expected_loss": 1.5,
+        "expired_opportunities": 1,
+        "harmful_changes": 0,
+        "initial_loss": 3.5,
+        "loss": 1.5,
+        "plans_examined": 3,
+        "realized_gain": 2.0,
+        "review_time": 2.0,
+        "timely_reviews": 1,
+        "true_expected_gain": 2.0,
+        "utilization": 1.0
+      },
+      "greedy": {
+        "completed_reviews": 1,
+        "corrections": 1,
+        "deadline_misses": 0,
+        "estimated_gain": 2.0,
+        "events": [
+          {
+            "deadline": 2,
+            "estimated_gain": 2.0,
+            "event": "start",
+            "finish": 2,
+            "request_id": "a",
+            "time": 0,
+            "true_gain": 2.0
+          },
+          {
+            "event": "finish",
+            "request_id": "a",
+            "time": 2,
+            "timely": true
+          }
+        ],
+        "expected_loss": 1.5,
+        "expired_opportunities": 1,
+        "harmful_changes": 0,
+        "initial_loss": 3.5,
+        "loss": 1.5,
+        "plans_examined": 3,
+        "realized_gain": 2.0,
+        "review_time": 2.0,
+        "timely_reviews": 1,
+        "true_expected_gain": 2.0,
+        "utilization": 1.0
+      },
+      "search": {
+        "completed_reviews": 1,
+        "corrections": 1,
+        "deadline_misses": 0,
+        "estimated_gain": 2.0,
+        "events": [
+          {
+            "deadline": 2,
+            "estimated_gain": 2.0,
+            "event": "start",
+            "finish": 2,
+            "request_id": "a",
+            "time": 0,
+            "true_gain": 2.0
+          },
+          {
+            "event": "finish",
+            "request_id": "a",
+            "time": 2,
+            "timely": true
+          }
+        ],
+        "expected_loss": 1.5,
+        "expired_opportunities": 1,
+        "harmful_changes": 0,
+        "initial_loss": 3.5,
+        "loss": 1.5,
+        "plans_examined": 4,
+        "realized_gain": 2.0,
+        "review_time": 2.0,
+        "timely_reviews": 1,
+        "true_expected_gain": 2.0,
+        "utilization": 1.0
+      }
+    },
+    "truth": [
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 2,
+        "duration": 2,
+        "h": 0,
+        "p": 1,
+        "request_id": "a",
+        "weight": 2
+      },
+      {
+        "arrival": 0,
+        "authority": 1.0,
+        "c": 1,
+        "deadline": 2,
+        "duration": 2,
+        "h": 0,
+        "p": 1,
+        "request_id": "b",
+        "weight": 1.5
+      }
+    ],
+    "warning": "The displayed deterministic mean schedule is not the stochastic realization; the explicitly listed distribution defines this witness."
+  },
+  {
+    "estimated_gain": 0.6,
+    "estimated_parameters": {
+      "c": 0.7,
+      "h": 0.3,
+      "p": 0.9
+    },
+    "label": "constructed counterexample",
+    "n": 1,
+    "name": "one_job_harmful_admission",
+    "proof": "A timely unit-weight review has true gain .05*.7-.95*.3=-.25 but estimated gain .9*.7-.1*.3=.6. Search admits and raises expected loss .25 versus no review. One job is minimal for admission failure.",
+    "true_gain": -0.25,
+    "true_parameters": {
+      "c": 0.7,
+      "h": 0.3,
+      "p": 0.05
+    }
+  }
+]

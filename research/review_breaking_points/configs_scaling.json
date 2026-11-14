@@ -1,0 +1,59 @@
+{
+  "beam_budgets_seconds": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "beam_width": 16,
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 112233,
+  "confirmation_replicates": 32,
+  "confirmation_seed": 920000,
+  "exact_budget_seconds": 0.15,
+  "exact_sizes": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "frozen_utc": "2026-11-14T18:57:42.821130+00:00",
+  "generator": {
+    "arrivals": 0,
+    "authority": 1,
+    "c": 0.8,
+    "deadline": "Uniform(max(1.5,0.12*n),max(2,0.65*n))+0.25",
+    "duration_ticks": [
+      0.5,
+      1,
+      1.5
+    ],
+    "h": 0.04,
+    "p": "Uniform(0.12,0.85)",
+    "weight": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "interpretation": "all released at t=0; single nonpreemptive reviewer; one static plan; overhead once before dispatch; no ongoing review; skip newly infeasible jobs without service; no future or labels supplied",
+  "large_sizes": [
+    12,
+    24,
+    48,
+    96
+  ],
+  "pilot_sha256": "73ba0bc3b9cc98166dea58c6fd6889308cc309f33fa1c8bfcd62ed3ba083e616",
+  "primary": "exact_or_incumbent minus greedy paired expected operational loss at each exact-tested n, seconds_per_tick=0.01",
+  "secondary": "realized loss, other mappings, beam budgets, large queues; pointwise intervals, no multiplicity correction",
+  "seconds_per_tick": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "source_sha256": "0474ac5b6eee66c65b820144b058477d9fa8fac945a5b9b7c9fc466e902616a9",
+  "study": "C static released queue; terminal loss"
+}
