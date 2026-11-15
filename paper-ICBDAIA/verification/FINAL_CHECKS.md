@@ -6,27 +6,27 @@ Verified 14 November 2026. This record concerns manuscript preparation from save
 
 - `bash paper-ICBDAIA/build.sh` succeeds; the final PDF has **10 total pages**, including references, on A4.
 - Official conference DOCX retrieved and inspected; the official Springer guidance explicitly covers LNNS and supports the supplied LaTeX package. The class and bibliography style remain unchanged. A4 page placement and headers match the conference DOCX; the 122 × 193 mm text block is preserved.
-- 173-word abstract; three vector figures; one reviewer table; eight resolved references.
+- 174-word abstract; three vector figures; one reviewer table; eight resolved references.
 - No compile warnings, undefined citations/references, overfull boxes, or underfull boxes in the final log. No TODO/TBD/FIXME or unresolved question-mark placeholders. “Anonymous submission” is the intentional author placeholder allowed by the task, with the unresolved author/policy check documented outside the paper.
 - Body glyph bounds checked with Poppler. A small font-bounding-box allowance below the last baseline distinguishes glyph extents from the nominal text area. There is no text or figure clipping.
 - Final PDF hash, page bounds, and evidence-copy checks are in [validation.json](validation.json). Figures use embedded fonts and vector paths, not rasterized charts.
 
 ## Visual inspection of the delivered pages
 
-Every final page was rendered at 110 dpi and inspected, with an independent earlier complete-page review and figure previews at their native 122 mm width. Changes after the earlier review moved figures 1 and 2 closer to their results and resolved the duration panel-label overlap.
+Every current final page was rendered at 105 dpi and inspected after the multi-agent context revision. The title, abstract and examples fit the official type area. Figure labels remain readable at their native 122 mm width.
 
 | Page | Inspection outcome |
 |---|---|
-| 1 | Conference header, two-line title, anonymous author line, abstract, keywords, and AI footnote are readable and within the official area. |
-| 2 | Introduction, related work and opening model definitions flow without overflow or isolated headings. |
-| 3 | Joint-value, gain, scheduling objective and latency equations render intact; mathematical symbols and equation numbers are legible. |
-| 4 | Study descriptions and inference definitions fit with normal paragraph and heading spacing. |
-| 5 | Timing-quality figure is adjacent to its construction; legend, axes, curves and caption are readable. The piecewise equation is intact at the page bottom. |
-| 6 | Duration contrasts precede the duration figure. Panel labels no longer overlap the axis label; uncertainty and dotted-line keys are readable. |
-| 7 | Duration mechanism, planning results and congestion introduction are complete and legible. The planning figure is on the following page, near its first reference. |
-| 8 | Planning figure clearly separates measured latency from loss under assumed clocks; median-to-p95 shading and pointwise intervals are distinguished. Congestion explanation follows with normal spacing. |
-| 9 | Reviewer table has adequate column separation. Reviewer limits and unfavorable retail results are retained. |
-| 10 | Discussion, conclusion, disclosure and the full reference list fit without clipping, tiny text or an extra reference page. |
+| 1 | Two-line multi-agent title, 174-word abstract, single-line keywords, and hypothetical agent examples are readable. |
+| 2 | Contributions, related work, and per-proposal model definitions fit without overflow. |
+| 3 | Joint value, gain, scheduling objective and latency equations are intact and legible. |
+| 4 | Methods explicitly distinguish request counts from agent counts and isolated trials from shared queues. |
+| 5 | Timing-quality figure has readable curves, uncertainty, legend and caption. |
+| 6 | Piecewise joint expectation and duration results are intact; the duration figure follows on the next page. |
+| 7 | Duration figure is readable; planning results and congestion introduction follow with normal spacing. |
+| 8 | Planning figure separates measured CPU latency from assumed operational clocks; no panel overlap. |
+| 9 | Reviewer table and application evidence remain legible with explicit denominators and retrospective limits. |
+| 10 | Conclusion, existing closing statement, and all eight references fit within the page. |
 
 No full-page figures, manual negative spacing, reduced leading, smaller-than-template body/reference text, or forced blank pages were used.
 
@@ -37,6 +37,10 @@ No full-page figures, manual negative spacing, reduced leading, smaller-than-tem
 - Joint timing-quality outcomes are per isolated proposal. Planning uses one static schedule and one own-latency charge, while duration comparisons replan. CPU timing is distinguished from assumed seconds per tick and from human timing.
 - Qwen/Phi share the same proposals; Phi's evaluation is retrospective. No positive reviewer effect or reliable improvement is claimed. Retail comparisons retain their bundle denominators and unfavorable/uncertain signs.
 - The copied figure tables match their saved-source SHA-256 hashes. Figure regeneration changes presentation only. No simulation, inference, parameter sweep, statistical resampling, or CPU timing campaign was run for the manuscript.
-- `git diff --exit-code` passed for the pre-existing tracked repository; the only new top-level content is `paper-ICBDAIA/`. The original manuscript and historical evidence are preserved.
+- All work remains within `paper-ICBDAIA/`. The original manuscript and historical evidence are preserved. The multi-agent framing revision changes interpretation and presentation, not numerical findings or figure data.
 
-The source archive was extracted into an isolated manuscript subdirectory, built successfully, and passed the same verification script. Its ten-page extracted text and layout matched the delivered PDF exactly; PDF creation timestamps may differ. It can rebuild without historical datasets or network. Author details, review-identification policy, human approval and final publishing declarations, and the camera-ready Word requirement remain submission matters listed in the README; the template check itself is resolved.
+The source archive was extracted into an isolated manuscript subdirectory, built successfully, and passed the same verification script. Its ten-page extracted text and layout matched the delivered PDF exactly; PDF creation timestamps may differ. It can rebuild without historical datasets or network. Author details, review-identification policy, final publishing declarations, and the camera-ready Word requirement remain submission matters listed in the README; the template check itself is resolved.
+
+## Change-marked review copy
+
+`changes.pdf` compares the exact working source captured before the multi-agent framing edit against the current manuscript. It retains deletions, so its page count is separate from the clean submission's ten-page limit. Blue underlining marks additions and red strikeout marks deletions. [DIFF_NOTES.md](../revisions/multiagent-context/DIFF_NOTES.md) documents rendering and inspection, and [diff-build.json](../revisions/multiagent-context/diff-build.json) records both source hashes, PDF hash, page count, and diagnostics. The equations, bibliography, figures and earlier manual closing statement remain unchanged.

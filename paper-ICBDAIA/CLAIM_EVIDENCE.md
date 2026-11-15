@@ -63,4 +63,10 @@ The joint experiment uses isolated review opportunities, with signed change Z∈
 
 Read the original research overviews, all requested mechanism reports/protocols, the public/hidden scheduler implementation, and the saved summary/raw tables. Independently recomputed means from saved duration raw rows at ratios .75,.751,.90,1; joint raw batch rows at θ=−1,0,1; and planning raw paired expected-loss differences at sizes6,8,10,12 for zero overhead,.01s/tick,1s/tick. These matched the saved results. No scientific simulation or reviewer inference was run. Figure/layout rebuilds and manuscript compilation are documented separately.
 
-Final content audit checked the edited 10-page draft against this map: no numerical inconsistency found. The abstract contains 173 whitespace-delimited words (hyphenated compounds count as one). Its title is “When Shared Review Helps: Timing, Errors, and Planning Costs in LLM Workflows.”
+Final content audit checked the edited 10-page draft against this map: no numerical inconsistency found. The abstract contains 174 whitespace-delimited words (hyphenated compounds count as one). Its current title is “Shared Review for Multi-Agent LLM Workflows: Timing, Errors, and Planning Costs.”
+
+## Multi-agent context revision
+
+The multi-agent framing concerns several LLM agents submitting proposed actions to finite shared review. A request is an intervention opportunity, not an entire agent. The queue simulators abstract that boundary after proposal generation; they do not measure agent populations, communication, or cooperative task planning. The isolated timing-quality construction removes queue competition. These distinctions follow the [core model](../research/review_breaking_points/core.py), [A/B protocol](../research/review_breaking_points/AB_PROTOCOL.md), and [joint protocol](../research/review_figure_followup/JOINT_PROTOCOL.md).
+
+The retail and maintenance examples in the introduction are explicitly hypothetical illustrations, not new incidents or deployment observations. Saved HVAC judgments anchor reviewer effectiveness; retail uses ideal review under its declared authority assumptions. No experimental values or figure data changed in this editorial revision.

@@ -1,0 +1,261 @@
+\documentclass[orivec]{llncs}
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL Before multi-agent framing edit
+%DIF ADD Revised manuscript
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\input{preamble-conf}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{rm}
+\pdfstringdefDisableCommands{\def\thanks#1{}\def\unskip{}}
+%DIF < \hypersetup{pdftitle={When Shared Review Helps: Timing, Errors, and Planning Costs in LLM Workflows},pdfauthor={Anonymous submission}}
+%DIF -------
+\hypersetup{pdftitle={Shared Review for Multi-Agent LLM Workflows: Timing, Errors, and Planning Costs},pdfauthor={Anonymous submission}} %DIF > 
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFaddtex}[1]{{\protect\color{blue}\uwave{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdeltex}[1]{{\protect\color{red}\sout{#1}}}                      %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{\ifhmode\allowbreak\fi} %DIF PREAMBLE
+\providecommand{\DIFaddend}{\ifhmode\allowbreak\fi} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{\ifhmode\allowbreak\fi} %DIF PREAMBLE
+\providecommand{\DIFdelend}{\ifhmode\allowbreak\fi} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF HYPERREF PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{\texorpdfstring{\DIFaddtex{#1}}{#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{\texorpdfstring{\DIFdeltex{#1}}{}} %DIF PREAMBLE
+%DIF LISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\emergencystretch=3em
+\raggedbottom
+\begin{document}
+\title{\DIFdelbegin \DIFdel{When }\DIFdelend Shared Review \DIFdelbegin \DIFdel{Helps}\DIFdelend \DIFaddbegin \DIFadd{for Multi-Agent LLM Workflows}\DIFaddend : Timing, Errors, and Planning Costs\DIFdelbegin \DIFdel{in LLM Workflows}\DIFdelend }
+\DIFdelbegin %DIFDELCMD < \titlerunning{When Shared Review Helps LLM Workflows}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \titlerunning{Shared Review for Multi-Agent LLM Workflows}
+\DIFaddend \author{Anonymous submission}
+\authorrunning{Anonymous submission}
+\institute{}
+\maketitle
+
+\begin{abstract}
+\DIFdelbegin \DIFdel{Language-model workflows can generate more requests for review than }\DIFdelend \DIFaddbegin \DIFadd{Multiple large language model (LLM) agents can propose actions in parallel, while }\DIFaddend a shared reviewer \DIFdelbegin \DIFdel{can handle before decisions become irreversible}\DIFdelend \DIFaddbegin \DIFadd{must check competing requests before intervention opportunities expire. In such multi-agent workflows, inspecting one proposal consumes time that could protect another}\DIFaddend . Reviewer accuracy \DIFdelbegin \DIFdel{and a well-ordered queue are insufficient to determine whether intervention will help}\DIFdelend \DIFaddbegin \DIFadd{alone cannot determine whether this oversight helps}\DIFaddend : corrections and harmful changes \DIFdelbegin \DIFdel{may arrive at different times}\DIFdelend \DIFaddbegin \DIFadd{must arrive in time}\DIFaddend , and planning \DIFdelbegin \DIFdel{itself consumes time. We formulate review value as the expected loss removed by }\DIFdelend \DIFaddbegin \DIFadd{also delays dispatch. We value review by loss removed through }\DIFaddend timely corrections minus \DIFdelbegin \DIFdel{the loss introduced by }\DIFdelend \DIFaddbegin \DIFadd{loss introduced through }\DIFaddend timely harmful changes. Controlled \DIFdelbegin \DIFdel{scheduling experiments, timing analysis}\DIFdelend \DIFaddbegin \DIFadd{simulations of shared review queues, computational timing}\DIFaddend , and saved \DIFdelbegin \DIFdel{model-review cases separate three causes of failure: ineffective review, inaccurate service-duration estimates, and delayed dispatch. With }\DIFdelend \DIFaddbegin \DIFadd{LLM proposals and reviews separate failures of reviewer effectiveness, duration estimation, and planning. With overall }\DIFaddend reviewer quality and \DIFdelbegin \DIFdel{completion-time distributions }\DIFdelend \DIFaddbegin \DIFadd{the duration distribution }\DIFaddend fixed, changing their dependence can \DIFdelbegin \DIFdel{turn review from harmful to helpful}\DIFdelend \DIFaddbegin \DIFadd{reverse review value}\DIFaddend . A fresh \DIFdelbegin \DIFdel{duration-estimation }\DIFdelend \DIFaddbegin \DIFadd{duration }\DIFaddend confirmation shows that optimistic estimates can \DIFdelbegin \DIFdel{reverse the advantage of }\DIFdelend \DIFaddbegin \DIFadd{make }\DIFaddend current-queue search \DIFdelbegin \DIFdel{over }\DIFdelend \DIFaddbegin \DIFadd{worse than }\DIFaddend greedy selection. Measured \DIFdelbegin \DIFdel{computational delays }\DIFdelend \DIFaddbegin \DIFadd{planning latency }\DIFaddend can also erase \DIFdelbegin \DIFdel{a schedule's computed advantage }\DIFdelend \DIFaddbegin \DIFadd{computed gains }\DIFaddend under short assumed operational time scales. \DIFdelbegin \DIFdel{Application cases }\DIFdelend \DIFaddbegin \DIFadd{Saved application reviews }\DIFaddend do not establish positive reviewer benefit. These conditional findings support assessing timely \DIFdelbegin \DIFdel{intervention }\DIFdelend \DIFaddbegin \DIFadd{correction }\DIFaddend value, timing reliability, and planning cost together \DIFdelbegin \DIFdel{, rather than selecting a review policy from accuracy or schedule quality alone.
+}\DIFdelend \DIFaddbegin \DIFadd{when allocating scarce review capacity across LLM agents.
+}\DIFaddend \keywords{\DIFdelbegin \DIFdel{Language model workflows }%DIFDELCMD < \and %%%
+\DIFdel{Review scheduling }\DIFdelend \DIFaddbegin \DIFadd{Multi-agent systems }\DIFaddend \and \DIFdelbegin \DIFdel{Deadlines }\DIFdelend \DIFaddbegin \DIFadd{LLM agents }\DIFaddend \and \DIFdelbegin \DIFdel{Fallible }\DIFdelend \DIFaddbegin \DIFadd{Shared }\DIFaddend review \DIFaddbegin \and \DIFadd{Deadlines}\DIFaddend }
+\end{abstract}
+
+\section{Introduction}
+\DIFdelbegin \DIFdel{A reviewer shared by }\DIFdelend \DIFaddbegin \DIFadd{In a multi-agent LLM workflow, several }\DIFaddend language-model agents \DIFdelbegin \DIFdel{must choose which requests to inspect before intervention expires. A diagnosis may inform an impending action; a proposed transaction may soon be posted.
+}\DIFdelend \DIFaddbegin \DIFadd{pursue tasks and propose actions while sharing a limited review service. They may use the same model backbone; separate tasks create competing demands even without communication between agents. Parallel proposal generation does not provide parallel review capacity. Inspecting one agent's action can consume another's remaining intervention window.
+}
+
+\DIFadd{Consider retail agents serving different customers: one proposes a cancellation while another proposes an exchange. A shared reviewer can spend the remaining window checking a correct proposal while a mistaken transaction becomes irreversible. Similarly, maintenance agents may issue simultaneous repair recommendations with different remaining correction windows. These are hypothetical motivating examples, not deployment observations. They show why the value of reviewing one agent cannot be assessed without considering the opportunities displaced for others.
+}
+
+\DIFadd{We ask: }\emph{\DIFadd{when does shared review improve multi-agent LLM workflows, and when do reviewer errors, inaccurate timing estimates, or planning costs defeat that benefit?}} \DIFaddend Review can correct an \DIFdelbegin \DIFdel{error, preserve it, }\DIFdelend \DIFaddbegin \DIFadd{agent's mistake }\DIFaddend or damage a correct proposal. \DIFdelbegin \DIFdel{Its value depends on which change arrives in time. Even a useful reviewer can be allocated poorly, and computing a better order may delay execution.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{We ask: }\emph{\DIFdel{when does shared review improve language-model workflows, and when do reviewer errors, inaccurate timing estimates, or planning costs defeat that benefit?}} %DIFAUXCMD
+\DIFdel{Aggregate correction and harm rates omit which outcomes finish }\DIFdelend \DIFaddbegin \DIFadd{Aggregate reviewer quality omits which changes arrive }\DIFaddend in time. \DIFdelbegin \DIFdel{Estimated durations can make an optimizer }\DIFdelend \DIFaddbegin \DIFadd{Optimistic duration estimates can }\DIFaddend reserve capacity for \DIFdelbegin \DIFdel{interventions that are physically too late. Computation can consume the window it aims to preserve}\DIFdelend \DIFaddbegin \DIFadd{reviews that finish too late, and computing an order can itself consume the available window}\DIFaddend .
+
+\DIFdelbegin \DIFdel{We contribute an integrated formulation and controlled study of these interactions. First, joint probabilities of timely corrections and harmful changes express intervention value; a fixed-marginal construction shows why aggregate quality and timing cannot identify it. Second, paired comparisons isolate duration-model error and computational delay, using a fresh duration confirmation and measured planner latencies. Third, }\DIFdelend \DIFaddbegin \DIFadd{Our contribution is an integrated study of this shared review boundary. Joint probabilities express timely correction and harm; paired queue experiments isolate duration error and planning delay; }\DIFaddend mathematical explanations and saved \DIFdelbegin \DIFdel{application }\DIFdelend \DIFaddbegin \DIFadd{LLM }\DIFaddend reviews establish scope\DIFdelbegin \DIFdel{: review can help while ordering adds nothing, and measured reviewers can fail to help at all. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The central evidence is controlled simulation. Measured }\DIFdelend \DIFaddbegin \DIFadd{. The simulations abstract proposals after generation, while }\DIFaddend laboratory observations and executable retail tasks \DIFdelbegin \DIFdel{supply application evidence, with constructed review deadlines and consequences. We preserve unfavorable results and distinguish paired evaluations from independent cases. The novelty concerns the interaction of fallible intervention, expiry , timing estimates, and planning }\DIFdelend \DIFaddbegin \DIFadd{provide application evidence. They do not establish a deployed multi-agent system. The contribution concerns fallible review under expiry and computational }\DIFaddend cost, not \DIFdelbegin \DIFdel{exhaustive search itself or a universal scheduler}\DIFdelend \DIFaddbegin \DIFadd{a new search algorithm or agent-coordination protocol}\DIFaddend .
+
+\section{Related Work}
+\emph{One Human, N Agents} allocates limited audits across an agent fleet under miscalibrated and correlated confidence~\cite{zavattari2026onehuman}. \DIFdelbegin \DIFdel{Its per-round allocation establishes shared auditing }\DIFdelend \DIFaddbegin \DIFadd{It directly establishes multi-agent oversight }\DIFaddend as prior work; our focus is finite \DIFaddbegin \DIFadd{review }\DIFaddend service before expiry and potentially harmful \DIFdelbegin \DIFdel{action changes }\DIFdelend \DIFaddbegin \DIFadd{changes to agent proposals}\DIFaddend . DeCCaF learns expert correctness and optimizes cost-sensitive deferral under workload constraints~\cite{alves2024deccaf}. We \DIFdelbegin \DIFdel{extend this concern with fallible, constrained expertise to when }\DIFdelend \DIFaddbegin \DIFadd{examine when such }\DIFaddend intervention value is delivered and how \DIFdelbegin \DIFdel{computation }\DIFdelend \DIFaddbegin \DIFadd{computing an allocation }\DIFaddend consumes the available window.
+
+\emph{Smart Predict, then Optimize} distinguishes prediction accuracy from downstream decision loss~\cite{elmachtoub2022smart}. Our duration experiment applies that distinction to discontinuous feasibility, without implementing its learning method. KnowNo uses calibrated prediction sets to decide when an LLM planner should ask for help~\cite{ren2023knowno}; that admission problem differs from ordering potentially harmful interventions.
+
+Hariri et al. minimize weighted late work, namely processing performed after due dates~\cite{hariri1995latework}; Guo et al. study its tradeoff with weighted tardy-job counts~\cite{guo2022pareto}. Terminal error loss differs, but urgency and weighted selection are inherited scheduling concerns. Our added evidence connects them to harmful review, timing-quality dependence, and planning delay. The baselines isolate these mechanisms rather than reproduce the full cited systems.
+
+\section{\DIFaddbegin \DIFadd{Shared }\DIFaddend Review \DIFaddbegin \DIFadd{of Agent Proposals }\DIFaddend Before \DIFdelbegin \DIFdel{an Expiring Opportunity}\DIFdelend \DIFaddbegin \DIFadd{Expiry}\DIFaddend }
+\subsection{Value Includes Both Corrections and Harm}
+\DIFdelbegin \DIFdel{A released request }\DIFdelend \DIFaddbegin \DIFadd{Agent proposals enter a shared review queue. Request }\DIFaddend $i$ \DIFaddbegin \DIFadd{denotes one proposed action, not an entire agent; an agent may submit successive requests. It }\DIFaddend exposes arrival $a_i$, deadline $d_i$, consequence weight $w_i\geq0$, \DIFdelbegin \DIFdel{a }\DIFdelend \DIFaddbegin \DIFadd{the }\DIFaddend proposal, and quality and duration estimates. One reviewer \DIFdelbegin \DIFdel{processes }\DIFdelend \DIFaddbegin \DIFadd{serves }\DIFaddend one request at a time without interruption. Completion at $T_i\leq d_i$ is timely, including equality; later results cannot change the scored decision but still consume full service time. Hidden correctness, potential \DIFdelbegin \DIFdel{review }\DIFdelend outcomes, and unreleased requests are unavailable to scheduling.
+
+Let $E_i$ indicate an initially wrong proposal, $C_i$ a potential correction of an error, and $H_i$ a potential harmful change to an initially correct proposal. A wrong terminal decision costs $w_i$ and a correct one costs zero. For a schedule $\pi$ and public information $x$, the expected loss reduction is
+\begin{equation}
+ B_i(\pi\mid x)=w_i\bigl[\Pr(E_i,C_i,T_i^\pi\leq d_i\mid x)
+ -\Pr(\neg E_i,H_i,T_i^\pi\leq d_i\mid x)\bigr].
+ \label{eq:joint}
+\end{equation}
+Events within each probability must occur together. This expectation identity accounts directly for timing-quality dependence. The principal experiments assume full correction authority; restricted intervention must instead value the consequence it can actually remove.
+
+For guaranteed timely review, write $p_i=\Pr(E_i\mid x)$, $c_i=\Pr(C_i\mid E_i,x)$, and $h_i=\Pr(H_i\mid\neg E_i,x)$. The benefit per unit consequence is
+\begin{equation}
+ g_i=p_ic_i-(1-p_i)h_i. \label{eq:gain}
+\end{equation}
+Multiplication by a timely-completion probability requires \DIFdelbegin \DIFdel{the corresponding }\DIFdelend factorization; conditional independence \DIFdelbegin \DIFdel{of timely completion and }\DIFdelend \DIFaddbegin \DIFadd{from }\DIFaddend signed correctness change is sufficient. \DIFdelbegin \DIFdel{The isolated experiment below }\DIFdelend \DIFaddbegin \DIFadd{Our isolated experiment }\DIFaddend violates it while preserving \DIFdelbegin \DIFdel{all }\DIFdelend marginals. If every intervention has nonpositive value conditional on allocation information, no review \DIFdelbegin \DIFdel{weakly }\DIFdelend minimizes additive expected loss absent other effects. An unfavorable aggregate estimate does not exclude \DIFdelbegin \DIFdel{a beneficial identifiable subgroup}\DIFdelend \DIFaddbegin \DIFadd{beneficial subgroups}\DIFaddend .
+
+\subsection{Admission and Scheduling Policies}
+The queue experiments use
+$\widehat B_i(T)=w_i[\hat p_i\hat c_i-(1-\hat p_i)\hat h_i]\mathbf{1}\{T\leq d_i\}$.
+At time $t$, all review policies admit only released requests with $\widehat B_i(t+\hat s_i)>0$, where $\hat s_i$ is estimated service time. \emph{Greedy} selects the largest benefit; \emph{earliest deadline first} (EDF) selects the smallest deadline. \emph{No review} retains initial proposals. Arrival and highest-error-probability orderings are additional congestion comparators.
+
+\emph{Current-queue search}, abbreviated search, enumerates feasible ordered subsets of the admitted queue and maximizes
+\begin{equation}
+ \widehat V(\pi)=\sum_{k=1}^{|\pi|}
+ \widehat B_{\pi_k}\left(t+\sum_{j=1}^{k}\hat s_{\pi_j}\right). \label{eq:objective}
+\end{equation}
+Values use stable sums; search breaks ties by fewer reviews then arrival/request order. In the six-job experiments it dispatches the first request and replans after completion, optimizing only its estimated current queue. The computational study instead executes one static schedule without replanning to isolate latency.
+
+Duration error is qualitatively different from small value error on a common feasible set: it can change which jobs appear feasible. Likewise, a planner that blocks dispatch for $L$ seconds adds $\ell=L/\tau$ ticks when a tick represents $\tau$ seconds. A previously timely review loses its opportunity exactly when
+\begin{equation}
+ t+s_i\leq d_i<t+s_i+\ell. \label{eq:latency}
+\end{equation}
+Rechecking feasibility avoids starting expired work, but cannot restore the lost window. These elementary observations explain the mechanisms tested below.
+
+\section{\DIFdelbegin \DIFdel{Experimental Design}\DIFdelend \DIFaddbegin \DIFadd{Experiments at the Shared Review Boundary}\DIFaddend }
+\DIFaddbegin \DIFadd{The queue experiments abstract a multi-agent workflow after proposals reach shared review. Jobs represent intervention opportunities, so queue size is a request count, not an agent count. }\DIFaddend Synthetic losses are dimensionless and \DIFdelbegin \DIFdel{service }\DIFdelend times are abstract ticks. Each independent scenario fixes requests and latent \DIFdelbegin \DIFdel{initial }\DIFdelend errors, corrections, and harms\DIFdelbegin \DIFdel{. Policies and parameter }\DIFdelend \DIFaddbegin \DIFadd{; policies and }\DIFaddend settings reuse these \DIFdelbegin \DIFdel{potential outcomes; repetitions are not independent cases. The simulations generate no additional LLM responses }\DIFdelend \DIFaddbegin \DIFadd{outcomes. No fresh LLM calls }\DIFaddend or feedback-dependent conversations \DIFaddbegin \DIFadd{occur in these simulations}\DIFaddend . Separate pilots preceded source-hashed local \DIFdelbegin \DIFdel{confirmation freezes specifying }\DIFdelend \DIFaddbegin \DIFadd{freezes of }\DIFaddend seeds, sample sizes, and contrasts\DIFdelbegin \DIFdel{; these are audit records}\DIFdelend , not external preregistrations.
+
+\subsubsection{Duration estimates.}
+The fresh confirmation uses 1,536 independent six-job scenarios, separate from the earlier 384-scenario study. All arrive at zero, with independently drawn durations in $\{1,2\}$, weights in $\{1,2,4,8\}$, and deadlines in $\{1.5,3,4.5\}$. Shuffled error probabilities are $\{.05,.1,.2,.4,.65,.9\}$, with $c=.7,h=.3$. Correctness and reviewer draws are independent of duration conditional on these parameters. Only estimated service changes: $\hat s_i=rs_i$, over 13 ratios from $.5$ to $1.25$, including $.749,.750,.751$. Fixed actual durations isolate belief error from service noise. Search, greedy, EDF, and no review share each scenario; greedy was retained from independent development selection.
+
+The primary outcome is realized search-minus-greedy loss. An approximate simultaneous 95\% band uses 4,000 whole-scenario bootstrap resamples and the maximum absolute centered mean divided by each observed standard error. This fixed-standard-error max-$t$ band covers only the 13 tested contrasts, not continuous ratios. Secondary intervals are pointwise.
+
+\subsubsection{Timing-quality dependence.}
+\DIFdelbegin \DIFdel{There are }\DIFdelend \DIFaddbegin \DIFadd{To identify the value each agent request should receive, this study removes competition: }\DIFaddend 2,048 independent batches \DIFdelbegin \DIFdel{of }\DIFdelend \DIFaddbegin \DIFadd{contain }\DIFaddend 32 isolated proposals with immediately available reviewers, paired across 11 dependence settings. Error, correction, harm, and duration marginals remain fixed. \DIFdelbegin \DIFdel{Admission using correct marginal quality and mean duration }\DIFdelend \DIFaddbegin \DIFadd{Marginal-quality admission }\DIFaddend is compared with no review and a \DIFdelbegin \DIFdel{reference knowing the joint distribution, but not }\DIFdelend \DIFaddbegin \DIFadd{joint-distribution reference that sees no }\DIFaddend realized outcomes. Pointwise intervals use 2,000 whole-batch paired resamples. Outcomes are per proposal, not per completed review.
+
+\subsubsection{Planning delay.}
+The computational study has 32 independent static queues at each size $n\in\{4,6,8,10,12,24,48,96\}$. All jobs arrive at zero. Durations are drawn from $\{.5,1,1.5\}$, weights from $\{1,2,4,8\}$, $p$ uniformly from $[.12,.85]$, and $c=.8,h=.04$. Deadlines follow $\operatorname{Uniform}(\max(1.5,.12n),\max(2,.65n))+.25$. Thus all expected benefits are positive, timing information is correct, and the deadline distribution scales with queue size.
+
+Feasible-prefix search has a cooperative 150\,ms limit through size 12, initialized with the better EDF/greedy schedule. Timeout returns an incumbent; only completed enumeration certifies optimality. Width-16 beam search extends to larger queues. Each saved schedule is executed with zero overhead and with its own measured wall latency charged once before dispatch. Newly infeasible jobs are skipped without reoptimization. The primary assumed mapping is $\tau=.01$ seconds per tick. Expected terminal loss is the primary outcome, with pointwise intervals from 2,000 paired queue resamples; realized loss and other clocks are secondary.
+
+\subsubsection{Congestion.}
+\DIFdelbegin \DIFdel{The earlier study }\DIFdelend \DIFaddbegin \DIFadd{This comparison varies deadline slack for a fixed six-request queue. It }\DIFaddend reuses 384 paired \DIFdelbegin \DIFdel{six-job }\DIFdelend scenarios across conditions\DIFdelbegin \DIFdel{. The main slice fixes }\DIFdelend \DIFaddbegin \DIFadd{, with }\DIFaddend $p=.4,c=.7,h=.1$, one reviewer, and correct service times in $\{1,2\}$. Deadlines equal multiplier $m$ times \DIFdelbegin \DIFdel{independent }\DIFdelend draws from $\{.5,1,1.5\}$; weights follow the duration study and \DIFdelbegin \DIFdel{all }\DIFdelend arrivals are zero. A separate $m=24$ abundance control has 384 fresh scenarios. \DIFdelbegin \DIFdel{Intervals }\DIFdelend \DIFaddbegin \DIFadd{Pointwise intervals }\DIFaddend use 2,000 paired resamples\DIFdelbegin \DIFdel{and are pointwise}\DIFdelend .
+
+\section{Results: Distinct Ways Review Can Fail}
+\subsection{Marginal Quality Does Not Identify Timely Value}
+The isolated construction fixes $p=.5,c=.6,h=.2$. The potential signed change $Z=EC-(1-E)H$ is $+1,-1,0$ with probabilities $.3,.1,.6$. Service is $.5$ or $1.5$ ticks with probabilities $.25,.75$, and the cutoff is $1.25$. The mean service time is exactly the cutoff, so mean-duration admission accepts review. Even using the correct timely fraction, an independence approximation predicts $.25(.3-.1)=.05$ gain everywhere.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{figures/timing-quality.pdf}
+\Description{Gain per isolated proposal rises from negative to positive as dependence changes, tracking the exact joint calculation while the independence prediction remains positive and constant.}
+\caption{Fixed marginal quality and timing hide opposite value. Positive gain means lower loss than no review. Points have pointwise 95\% intervals over 2,048 batches of 32 isolated proposals; the dotted curve is the specified joint expectation. The dashed independence prediction fails.}
+\label{fig:joint}
+\end{figure}
+
+Only the association between $Z$ and duration changes. For coupling $\theta\leq0$, the probabilities of fast service conditional on $Z=(+1,-1,0)$ are $(.25(1+\theta),\,.25-.75\theta,\,.25)$. For $\theta\geq0$, they are $(.25+7\theta/12,\,.25(1-\theta),\,.25(1-\theta))$. Their mixture remains $.25$. The exact timely gain is therefore
+\begin{equation}
+ b(\theta)=\begin{cases}.05+.15\theta,&-1\leq\theta\leq0,\\
+ .05+.20\theta,&0\leq\theta\leq1.
+ \end{cases} \label{eq:coupling}
+\end{equation}
+At $\theta=-1$, all harmful changes are early and corrections are late; at $\theta=1$, timely outcomes are entirely corrective. The zero at $-1/3$ follows from this specified model. It is not an empirically discovered threshold.
+
+Simulated gain changes from $-.1002$ [$-.1025,-.0979$] to $+.2486$ [$+.2453,+.2518$] across the endpoints (Fig.~\ref{fig:joint}). At the exact boundary the interval includes zero. The joint-information reference declines nonpositive-value review. This \DIFdelbegin \DIFdel{counterexample establishes what admission and scheduling objectives must represent }\DIFdelend \DIFaddbegin \DIFadd{identifies what each agent request's admission value must represent before requests compete}\DIFaddend , not a \DIFaddbegin \DIFadd{multi-agent }\DIFaddend queue-optimization advantage\DIFdelbegin \DIFdel{: overall reviewer quality and completion rate leave the sign unidentified}\DIFdelend .
+
+\subsection{Optimistic Duration Estimates Reverse Policy Rankings}
+In the fresh confirmation, search-minus-greedy loss at $r=.75$ is $+.3294$, with simultaneous 95\% band $[+.1773,+.4815]$. At $r=.90$ it is $-.1361$ [$-.2424,-.0297$], and at accurate duration $r=1$ it is $-.1895$ [$-.2843,-.0947$]. Positive differences mean search is worse. These estimates use the 1,536 fresh scenarios and are not pooled with the earlier duration study.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{figures/duration.pdf}
+\Description{Search-minus-greedy loss is positive under large duration underestimation and negative near correct duration. Late reviews fall to zero just above the constructed admission threshold at ratio 0.75.}
+\caption{Duration error reverses policy rankings. (A) Search-minus-greedy realized loss and simultaneous 95\% band over 13 ratios, using 1,536 paired scenarios; negative favors search. (B) Late reviews per scenario with pointwise 95\% intervals. Dotted lines mark the constructed $.75$ boundary (purple) and accurate estimates (gray). Times are abstract ticks; lines connect sampled points.}
+\label{fig:duration}
+\end{figure}
+
+The discontinuity \DIFdelbegin \DIFdel{has a direct explanation}\DIFdelend \DIFaddbegin \DIFadd{explains how one agent's review can waste capacity available to others}\DIFaddend . A true two-tick review with deadline $1.5$ appears \DIFdelbegin \DIFdel{immediately }\DIFdelend feasible when $2r\leq1.5$, or $r\leq.75$. It consumes two actual ticks but finishes too late to alter loss. Search \DIFdelbegin \DIFdel{can allocate }\DIFdelend \DIFaddbegin \DIFadd{allocates }\DIFaddend more service to these falsely feasible \DIFdelbegin \DIFdel{opportunities }\DIFdelend \DIFaddbegin \DIFadd{requests }\DIFaddend than greedy. At $.75$, \DIFdelbegin \DIFdel{mean late completed }\DIFdelend \DIFaddbegin \DIFadd{late }\DIFaddend reviews per scenario are $.4896$ for search and $.2246$ for greedy; \DIFdelbegin \DIFdel{full service spent on them }\DIFdelend \DIFaddbegin \DIFadd{their full service }\DIFaddend is $.9792$ versus $.4492$ ticks (Fig.~\ref{fig:duration}). \DIFdelbegin \DIFdel{This is lost delivery value with correctly supplied quality probabilities, rather than mistaken reviewer effectiveness}\DIFdelend \DIFaddbegin \DIFadd{Quality probabilities are correct here: the failure is delivery before expiry}\DIFaddend .
+
+The admission boundary does not locate the performance crossover. At $.751$, the difference is $-.0241$ [$-.1440,+.0958$], and uncertainty \DIFdelbegin \DIFdel{still spans zero at }\DIFdelend \DIFaddbegin \DIFadd{spans zero through }\DIFaddend $.85$. The narrowest tested \DIFdelbegin \DIFdel{bracket with simultaneous bands on opposite sides }\DIFdelend \DIFaddbegin \DIFadd{opposite-sign simultaneous-band bracket }\DIFaddend is $.75$ to $.90$. At $.751$, replanning \DIFdelbegin \DIFdel{after each completion }\DIFdelend produces no late dispatches, \DIFdelbegin \DIFdel{even though an initial full-queue plan can overpredict timely completions if executed unchanged. Distinguishing the initial plan from the }\DIFdelend \DIFaddbegin \DIFadd{although executing the initial plan unchanged can yield fewer timely completions than predicted. The initial plan and }\DIFaddend actual replanned trajectory \DIFdelbegin \DIFdel{prevents overstating the failure}\DIFdelend \DIFaddbegin \DIFadd{are distinct}\DIFaddend .
+
+Earlier random-service controls \DIFdelbegin \DIFdel{with bounded rare-slow and Pareto durations at the correct mean }\DIFdelend gave unfavorable but uncertain search-minus-greedy differences. \DIFdelbegin \DIFdel{The development-selected Pareto duration multiplier was one; conservative inflation }\DIFdelend \DIFaddbegin \DIFadd{Their conservative-duration comparison }\DIFaddend established no improvement \DIFdelbegin \DIFdel{. These controls do not identify a }\DIFdelend \DIFaddbegin \DIFadd{or }\DIFaddend superior uncertainty-aware policy.
+
+\subsection{Planning Can Consume the Benefit It Computes}
+Timings used an Intel Core i5-10400 (advertised 2.90\,GHz), affinity to logical CPU 11, \DIFdelbegin \DIFdel{Linux 5.4.0-216, Python 3.8.10, and NumPy 1.22.1, }\DIFdelend with uncontrolled other load. Median search latency rises from $.121$\,ms at four jobs to $23.867$\,ms at ten and $150.006$\,ms at twelve. Timeouts on 1/32 ten-job and 24/32 twelve-job queues return incumbents, not exact optima.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/planning-delay.pdf}
+\Description{Measured search latency grows with queue size. Charging that latency using the assumed short operational tick reverses expected loss differences at ten and twelve jobs, despite better computed schedules without the charge.}
+\caption{Planning can erase computed gains. (A) Measured CPU wall latency; shading spans median to 95th percentile. (B) Expected search-minus-greedy loss with pointwise 95\% intervals over 32 queues per size; positive favors greedy. Each planner pays its own latency once under the assumed $.01$ or $1$ second per tick. Search timeouts return incumbents.}
+\label{fig:planning}
+\end{figure}
+
+At ten jobs, the same schedules yield an expected search-minus-greedy difference of $-1.336$ [$-1.723,-.987$] without overhead, but $+5.350$ [$+3.866,+7.038$] with the primary $.01$ second-per-tick charge (Fig.~\ref{fig:planning}). The realized-loss difference with overhead is $+4.844$ [$+2.968,+6.875$]. At six jobs the expected difference remains favorable, $-.450$ [$-.863,-.065$], while eight jobs are uncertain. Comparing computed objectives alone would miss this operational reversal.
+
+At one second per tick, expected differences remain favorable at ten jobs, $-.799$ [$-1.273,-.208$], and twelve, $-.906$ [$-1.480,-.383$]; realized intervals include zero. These assumed clocks are not measured human-review times. Beam search with a 50\,ms budget also loses computed gains at 24 and 48 jobs under the fast clock, and finds no improvement over greedy at 96. The limit depends on implementation, hardware, and workload.
+
+\subsection{Congestion Determines Whether Ordering Adds Value}
+With useful review and accurate timing, search's largest observed gain occurs away from the tested capacity extremes: loss difference $-.607$ [$-.815,-.404$] at $m=6$, where it completes $.8550$ of review opportunities in time versus greedy's $.6927$. At $m=.75$ the policies tie despite some timely completions. Multiplier 18 is near-abundant, but does not guarantee that every order fits.
+
+For a static single-reviewer queue with positive deterministic service \DIFdelbegin \DIFdel{times }\DIFdelend and nonnegative benefits constant until each deadline, EDF attains all available benefit \DIFdelbegin \DIFdel{whenever }\DIFdelend \DIFaddbegin \DIFadd{if }\DIFaddend every cumulative completion in deadline order meets its cutoff. \DIFdelbegin \DIFdel{This follows because it }\DIFdelend \DIFaddbegin \DIFadd{It }\DIFaddend then earns the sum of all benefits, an upper bound on any schedule. \DIFdelbegin \DIFdel{With }\DIFdelend \DIFaddbegin \DIFadd{This sufficient condition assumes }\DIFaddend no future arrivals, setup times, or planning delay\DIFdelbegin \DIFdel{, adjacent deadline inversions can also be exchanged to show that EDF completes all jobs whenever any order can do so}\DIFdelend .
+
+The $m=24$ control guarantees that minimum deadline is at least total possible service. Every order fits, all review policies match, and search improves on no review by $5.451$ [$4.844,6.071$]. Review helps while ordering adds nothing. Neither this condition nor the observed curve implies universal unimodality.
+
+\section{Application Evidence and Discussion}
+\subsection{Saved Reviewers Do Not Establish Positive Benefit}
+\DIFdelbegin \DIFdel{Physical FLEXLAB air-handler }\DIFdelend \DIFaddbegin \DIFadd{Saved LLM diagnoses anchor the effectiveness assumed at the shared review boundary. Physical FLEXLAB }\DIFaddend measurements~\cite{granderson2020data} supply \DIFdelbegin \DIFdel{diagnosis }\DIFdelend cases labeled by controlled faults\DIFdelbegin \DIFdel{. Eight development days supply 24 windows ; 18 evaluation dayssupply }\DIFdelend \DIFaddbegin \DIFadd{: 24 development windows over eight days and }\DIFaddend 54 \DIFaddbegin \DIFadd{evaluation windows over 18 days}\DIFaddend , from one unit in two control modes. Qwen2.5-7B-Instruct proposes and separately reviews each diagnosis\DIFdelbegin \DIFdel{from the same permitted observations. }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend Phi-3.5-mini-instruct later reviews the fixed proposals. \DIFdelbegin \DIFdel{Its reused cases make this retrospective evaluation, not fresh application confirmation}\DIFdelend \DIFaddbegin \DIFadd{These are saved model judgments, not independently interacting agents. Phi's evaluation is retrospective}\DIFaddend .
+
+\begin{table}[tb]
+\caption{Review outcomes on the same 54 HVAC proposals before scheduling. Harm includes making a correct diagnosis unresolved; Phi's cases are retrospective.}
+\label{tab:reviewers}
+\centering
+\begin{tabular}{@{}l@{\quad}r@{\quad}r@{\quad}r@{}}
+\toprule
+Reviewer & Corrections & Harmful changes & Final correct\\
+\midrule
+Qwen & $1/35$ & $6/19$ & $14/54$\\
+Phi & $0/35$ & $1/19$ & $18/54$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Neither reviewer establishes positive benefit (Table~\ref{tab:reviewers}). Qwen's net accuracy change is $-5/54=-.0926$ with 95\% interval $[-.2037,0]$. Phi's paired accuracy difference from Qwen is $+4/54=.0741$ [$-.0185,+.1852$], without established improvement. Intervals use 5,000 whole-day resamples within control mode; exchangeability is unverified and one unit cannot support equipment-population inference. Zero observed Phi corrections do not imply zero population probability. Model, format, parser, and runtime changes preclude an isolated model-family comparison.
+
+Development-fitted signed-benefit rules admit no reviews, producing mechanical policy ties. An ideal-review reference lets EDF and search complete every ticket under constructed two-tick service and deadlines $2,4,6$. This illustrates feasibility, not deployment success: diagnosis labels have an external source, but review timing and consequences are assumed.
+
+Retail \DIFdelbegin \DIFdel{evidence remains similarly limited}\DIFdelend \DIFaddbegin \DIFadd{supplies executable tasks for the agent transaction example}\DIFaddend . Adapted $\tau$-bench workflows~\cite{yao2024tau} \DIFdelbegin \DIFdel{use saved proposed transactions , automatic safeguards, and a constructed staging cutoff}\DIFdelend \DIFaddbegin \DIFadd{pool saved agent-proposed transactions for review, with automatic safeguards and constructed cutoffs}\DIFaddend . Search-minus-greedy loss is $+.250$ [$-.333,1.000$] under ideal \DIFdelbegin \DIFdel{transaction correction , }\DIFdelend \DIFaddbegin \DIFadd{correction }\DIFaddend over 32 source bundles, and $+1.667$ [$0,4.667$] under approve-or-block authority \DIFdelbegin \DIFdel{, }\DIFdelend over eight fresh account-disjoint bundles. Three generation replicates are averaged within each bundle before \DIFdelbegin \DIFdel{the paired bootstrap}\DIFdelend \DIFaddbegin \DIFadd{resampling}\DIFaddend . Blocking a wrong posting can leave \DIFdelbegin \DIFdel{the service request unresolved, so authority changes the loss that review can prevent}\DIFdelend \DIFaddbegin \DIFadd{service unresolved, changing the preventable loss}\DIFaddend . These unfavorable or uncertain results \DIFdelbegin \DIFdel{do not }\DIFdelend \DIFaddbegin \DIFadd{neither }\DIFaddend measure fallible retail-reviewer accuracy \DIFdelbegin \DIFdel{, and }\DIFdelend \DIFaddbegin \DIFadd{nor establish a live multi-agent deployment; }\DIFaddend unstaged failures remain \DIFdelbegin \DIFdel{beyond the intervention boundary}\DIFdelend \DIFaddbegin \DIFadd{outside review}\DIFaddend .
+
+\subsection{Implications and Limits}
+\DIFaddbegin \DIFadd{For a multi-agent LLM system, parallel execution and shared oversight are separate capacity decisions. }\DIFaddend Measure corrections, \DIFdelbegin \DIFdel{harmful changes}\DIFdelend \DIFaddbegin \DIFadd{harm}\DIFaddend , and completion times together\DIFdelbegin \DIFdel{, then }\DIFdelend \DIFaddbegin \DIFadd{; }\DIFaddend test duration feasibility and charge planning against an \DIFdelbegin \DIFdel{explicit }\DIFdelend operational clock. A fast rule can \DIFdelbegin \DIFdel{outperform }\DIFdelend \DIFaddbegin \DIFadd{protect more value across agent requests than }\DIFaddend a better computed schedule, while abundant capacity can make ordering unnecessary.
+
+The \DIFdelbegin \DIFdel{generators }\DIFdelend \DIFaddbegin \DIFadd{multi-agent coupling studied is competition for review time, not communication or cooperative task planning. Generators }\DIFaddend use binary correctness, constructed deadlines, and known quality parameters\DIFdelbegin \DIFdel{in the key timing comparisons. The }\DIFdelend \DIFaddbegin \DIFadd{; the }\DIFaddend dependence construction has no queue. Computation \DIFdelbegin \DIFdel{is measured for }\DIFdelend \DIFaddbegin \DIFadd{uses }\DIFaddend one Python implementation \DIFdelbegin \DIFdel{on one }\DIFdelend \DIFaddbegin \DIFadd{and }\DIFaddend CPU with static queues and \DIFdelbegin \DIFdel{deadlines scaling with size, not background planning or optimized live solvers. Application sources are limited; }\DIFdelend \DIFaddbegin \DIFadd{size-dependent deadlines. Limited application sources and }\DIFaddend saved replays cannot establish feedback-dependent \DIFdelbegin \DIFdel{LLM counterfactuals }\DIFdelend \DIFaddbegin \DIFadd{agent behavior }\DIFaddend or human effectiveness. These distinct studies cannot be pooled into a deployment effect. \DIFdelbegin \DIFdel{The accompanying research repository retains complete }\DIFdelend \DIFaddbegin \DIFadd{Complete }\DIFaddend protocols, tables, and proofs \DIFaddbegin \DIFadd{accompany the research repository}\DIFaddend .
+
+\section{Conclusion}
+Shared review helps \DIFaddbegin \DIFadd{a multi-agent LLM workflow }\DIFaddend when timely interventions remove more loss than they introduce \DIFdelbegin \DIFdel{. Identical marginal }\DIFdelend \DIFaddbegin \DIFadd{across competing agent proposals. Marginal }\DIFaddend quality and completion distributions can conceal opposite value\DIFdelbegin \DIFdel{. Optimistic duration estimates can make search spend capacity on late reviews, and planning can consume the intervention window}\DIFdelend \DIFaddbegin \DIFadd{; optimistic durations and planning latency can waste scarce intervention windows}\DIFaddend . Congestion determines whether ordering matters\DIFdelbegin \DIFdel{; saved application }\DIFdelend \DIFaddbegin \DIFadd{, while saved model }\DIFaddend reviews show why effectiveness must be checked. \DIFdelbegin \DIFdel{Policy selection should assess }\DIFdelend \DIFaddbegin \DIFadd{Selecting oversight for multiple agents therefore requires assessing }\DIFaddend timely correction value, timing reliability, and planning cost together. The \DIFdelbegin \DIFdel{measured }\DIFdelend effects and thresholds remain conditional on the studied workloads and operating assumptions.
+
+\begin{credits}
+\subsubsection{AI assistance}
+OpenAI Codex assisted with coding, plotting code and language editing of manuscript draft.
+\end{credits}
+
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+\end{document}

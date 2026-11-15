@@ -13,7 +13,7 @@ all pages to 1350-pixel A4 images in `review-pages/` and inspecting each page.
   checks confirm separation after the fix.
 - Page 9: the reviewer table has readable column separation, with explicit
   denominators. Application paragraphs and the limitations heading fit.
-- Page 10: conclusion, disclosure and all eight references fit without overflow.
+- Page 10: conclusion and all eight references fit without overflow.
   The final page has only the normal remaining space beneath references.
 
 Figure placement in the inspected build lagged the discussion: figures 1–3
@@ -36,3 +36,7 @@ after completion; [FINAL_CHECKS.md](FINAL_CHECKS.md) describes the delivered pag
 
 This review concerns formatting and consistency of saved evidence. It did not
 run experiments, inference or timing benchmarks.
+
+## Current page review
+
+The updated pages 2–9 were rendered and independently inspected again. Equations, figures, captions and table are readable and unclipped, with no panel-label overlap. Figures 1 and 2 remain in their results sections; figure 3 follows the planning discussion on the next page. No further layout edits were needed.
